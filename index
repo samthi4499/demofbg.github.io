@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBG LAND - Bất Động Sản Hạng Sang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0a1d37;
+            --gold: #d4af37;
+            --light: #f5f5f5;
+            --text-primary: #333;
+            --text-secondary: #666;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo .fbg {
+            color: var(--navy);
+        }
+
+        .logo .land {
+            color: var(--gold);
+        }
+
+        nav {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 30px;
+            }
+
+            nav a {
+                font-size: 12px;
+                font-weight: bold;
+                text-transform: uppercase;
+                color: var(--navy);
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+            nav a:hover {
+                color: var(--gold);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            padding: 100px 20px;
+            /* Cập nhật ảnh Hero sang trọng hơn */
+            background: linear-gradient(rgba(10, 29, 55, 0.6), rgba(10, 29, 55, 0.6)), 
+                        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&h=900&fit=crop') center/cover;
+            color: white;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero p {
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero .subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gold);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #c19b1a;
+        }
+
+        .btn-secondary {
+            background: var(--navy);
+            color: white;
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: #051527;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 20px;
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .section-title .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--navy);
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 80px 20px;
+        }
+
+        .developers-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .dev-tab {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            color: var(--navy);
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dev-tab.active {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+
+        .dev-tab:hover {
+            border-color: var(--navy);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-developer {
+            display: inline-block;
+            padding: 5px 12px;
+            background: var(--navy);
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .project-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .project-location {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .projects-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Recruitment Section */
+        .recruitment {
+            padding: 80px 20px;
+            background: var(--light);
+            text-align: center;
+        }
+
+        .recruitment h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .recruitment .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0 auto 30px;
+        }
+
+        .recruitment p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 20px;
+            background: var(--navy);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-item i {
+            font-size: 32px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .contact-item h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .contact-item a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--gold);
+        }
+
+        /* --- PHẦN BỔ SUNG: CSS CHO BẢN ĐỒ --- */
+        .map-wrapper {
+            margin-top: 50px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            display: block; /* Sửa lỗi viền trắng dưới iframe */
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            text-align: center;
+            background: #051527;
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .section-title h2, .recruitment h2 {
+                font-size: 32px;
+            }
+
+            .projects-actions {
+                flex-direction: column;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            /* Tối ưu mobile cho bản đồ */
+            .map-wrapper iframe {
+                height: 300px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="fbg">FBG</span><span class="land">LAND</span>
+            </div>
+            <nav>
+                <a href="#home">Trang chủ</a>
+                <a href="#services">Dịch vụ</a>
+                <a href="#projects">Dự án</a>
+                <a href="#recruitment">Tuyển dụng</a>
+                <a href="#contact">Liên hệ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div>
+            <p>Kiến tạo giá trị vững bền</p>
+            <h1>FBG LAND</h1>
+            <p class="subtitle">Đối tác chiến lược của các chủ đầu tư hàng đầu - Chuyên phân phối các dự án bất động sản hạng sang tại Đà Nẵng</p>
+            <a href="#projects" class="btn">Xem các dự án đang triển khai</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dịch Vụ Của Chúng Tôi</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Tư Vấn Đầu Tư</h3>
+                    <p>Cung cấp tư vấn chuyên sâu về các cơ hội đầu tư bất động sản hạng sang</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Phân Phối Dự Án</h3>
+                    <p>Phân phối độc quyền các dự án bất động sản từ các chủ đầu tư uy tín</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Hỗ Trợ Pháp Lý</h3>
+                    <p>Hỗ trợ toàn diện về pháp lý, tài chính và thủ tục liên quan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Các Dự Án Nổi Bật</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="developers-tabs">
+                <button class="dev-tab active" onclick="filterProjects('sungroup')">Sungroup</button>
+                <button class="dev-tab" onclick="filterProjects('vinhomes')">Vinhomes</button>
+                <button class="dev-tab" onclick="filterProjects('futaland')">Futaland</button>
+                <button class="dev-tab" onclick="filterProjects('masterise')">Masterise</button>
+                <button class="dev-tab" onclick="filterProjects('other')">Các Dự Án Khác</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                </div>
+
+            <div class="projects-actions">
+                <button class="btn" onclick="refreshProjects()">Xem Dự Án Khác</button>
+                <button class="btn btn-secondary" onclick="viewAllProjects()">Xem Tất Cả</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="recruitment" id="recruitment">
+        <div class="container">
+            <h2>Tuyển Dụng</h2>
+            <div class="divider"></div>
+            <p>Chúng tôi đang tìm kiếm những chuyên gia tài năng để gia nhập đội ngũ FBG LAND</p>
+            <button class="btn">Xem Các Vị Trí Tuyển Dụng</button>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Điện Thoại</h3>
+                    <a href="tel:0904190939">090 419 09 39</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <a href="mailto:info@fbgland.vn">info@fbgland.vn</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Địa Chỉ</h3>
+                    <p>323 Trần Hưng Đạo, Sơn Trà, Đà Nẵng</p>
+                </div>
+            </div>
+
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.856952876118!2d108.2255747!3d16.0729221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142182fc62c2f49%3A0xcda6b0d9c49045b!2zMzIzIFRyw6LhuqduIEjGsG5nIMSQ4bqhbywgQW4gSOG6o2kgQuG6r2MsIFPGoW4gVHLDoCwgxJDDoCBO4bq1bmcsIFZpZXRuYW0!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 FBGLAND.VN - Designed for Excellence</p>
+    </footer>
+
+    <script>
+        // CẬP NHẬT: Thay đổi link ảnh thành các hình ảnh tòa nhà/kiến trúc sang trọng
+        const allProjects = {
+            sungroup: [
+                { title: 'FourS Tower', location: 'HÒA QUÝ - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Đất nền Võ Chí Công', location: 'LIÊN CHIỂU - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Da Nang Downtown', location: 'HẢI CHÂU - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Sun Cora Tower', location: 'HẢI CHÂU - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Sun Symphony Residence', location: 'SƠN TRÀ - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1460317442991-0ec209397118?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Sun Spana Tower', location: 'NGŨ HÀNH SƠN - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Sun Riverpolis', location: 'LIÊN CHIỂU - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Sun Solar Residence', location: 'HÒA QUÝ - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Sun Ponte Residence', location: 'SƠN TRÀ - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop', developer: 'Sungroup' },
+                { title: 'Sun Cosmo Residence', location: 'NGŨ HÀNH SƠN - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=400&h=300&fit=crop', developer: 'Sungroup' }
+            ],
+            vinhomes: [
+                { title: 'Vinhomes Hai Van Bay - Phân Khu 1', location: 'VĂN GIANG - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop', developer: 'Vinhomes' },
+                { title: 'Vinhomes Hai Van Bay - Phân Khu 2', location: 'VĂN GIANG - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1460317442991-0ec209397118?w=400&h=300&fit=crop', developer: 'Vinhomes' },
+                { title: 'Vinhomes Hai Van Bay - Phân Khu 3', location: 'VĂN GIANG - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop', developer: 'Vinhomes' },
+                { title: 'Vinhomes Hai Van Bay - Phân Khu 4', location: 'VĂN GIANG - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=300&fit=crop', developer: 'Vinhomes' }
+            ],
+            futaland: [
+                { title: 'Time Square Đà Nẵng', location: 'LIÊN CHIỂU - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=400&h=300&fit=crop', developer: 'Futaland' },
+                { title: 'Futa Kim Phát', location: 'HÒA QUÝ - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop', developer: 'Futaland' }
+            ],
+            masterise: [
+                { title: 'Masteri Rivera Danang', location: 'SƠN TRÀ - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop', developer: 'Masterise' }
+            ],
+            other: [
+                { title: 'The Legend Đà Nẵng', location: 'HẢI CHÂU - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1460317442991-0ec209397118?w=400&h=300&fit=crop', developer: 'Khác' },
+                { title: 'Capital Square Đà Nẵng', location: 'LIÊN CHIỂU - ĐÀ NẴNG', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=300&fit=crop', developer: 'Khác' }
+            ]
+        };
+
+        let currentDeveloper = 'sungroup';
+
+        function getRandomProjects(projects) {
+            const shuffled = [...projects].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, 3);
+        }
+
+        function renderProjects(projects) {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = projects.map(project => `
+                <div class="project-card">
+                    <img src="${project.image}" alt="${project.title}" class="project-image">
+                    <div class="project-info">
+                        <div class="project-developer">${project.developer}</div>
+                        <div class="project-title">${project.title}</div>
+                        <div class="project-location">
+                            <i class="fas fa-map-pin"></i>
+                            ${project.location}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProjects(developer) {
+            currentDeveloper = developer;
+            document.querySelectorAll('.dev-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            const projects = getRandomProjects(allProjects[developer]);
+            renderProjects(projects);
+        }
+
+        function refreshProjects() {
+            const projects = getRandomProjects(allProjects[currentDeveloper]);
+            renderProjects(projects);
+        }
+
+        function viewAllProjects() {
+            const projects = allProjects[currentDeveloper];
+            renderProjects(projects);
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialProjects = getRandomProjects(allProjects.sungroup);
+            renderProjects(initialProjects);
+        });
+    </script>
+</body>
+</html>
